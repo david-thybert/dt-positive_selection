@@ -48,6 +48,8 @@ def four_fold_degen(triplet: str) -> str:
         return triplet[-1]
     elif triplet[0:2]=="GT":# Val
         return triplet[-1]
+    elif triplet[0:2]=="CC":# Pro
+        return triplet[-1]
     return ""
 
 

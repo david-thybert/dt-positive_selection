@@ -23,7 +23,7 @@ def create_empty_ctl_dic()->dict:
            "icode":0, "fix_kappa":0,#"Mgene":0,
            "kappa":2, "fix_omega":1, "omega":1,
            #"getSE":0, "RateAncestor":0, "Small_Diff":0.45e-6,
-           "cleandata":1#, "fix_blength":0
+           "cleandata":0#, "fix_blength":0
            }
     return ctl
 

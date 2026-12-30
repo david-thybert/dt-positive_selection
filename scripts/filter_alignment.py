@@ -28,7 +28,39 @@ def load_align(mult_fasta: str) -> object:
         alignment = AlignIO.read(file_handler, "fasta")
     return alignment
 
-def get_gapped_regions(align: object, neighbor:int)->list:
+def get_gapped_regions(align: object, neighbor: int, max_gap_frac: float = 0.0) -> list:
+    """
+    Mask columns whose gap fraction exceeds max_gap_frac (or all-gap columns),
+    plus +/- neighbor flanking columns around each masked column.
+
+    :param align: Biopython MultipleSeqAlignment object
+    :param neighbor: number of flanking columns to mask on each side
+    :param max_gap_frac: maximum allowed fraction of '-' in a column (0.0–1.0)
+                         0.0 reproduces the old "mask any column with a gap" behavior
+    :return: list of 1 (keep) / 0 (mask) of length equal to alignment columns
+    """
+    n_seqs = len(align)
+    n_cols = len(align[0])
+    result = [1] * n_cols
+
+    # First pass: find columns exceeding the gap threshold (no mutation yet)
+    masked_cols = [
+        i
+        for i in range(n_cols)
+        if (gap_frac := align[:, i].count("-") / n_seqs) == 1.0
+        or gap_frac > max_gap_frac
+    ]
+
+    # Second pass: mask each flagged column and its clamped +/- neighbor window
+    for i in masked_cols:
+        lo = max(0, i - neighbor)
+        hi = min(n_cols, i + neighbor + 1)
+        for j in range(lo, hi):
+            result[j] = 0
+
+    return result
+
+def get_gapped_regions_old_bugged(align: object, neighbor:int)->list:
     """
     Return a description of gapped and non-gapped part of the alignment,
     It will consider as gapped the +/- neighbor around a gap
