@@ -1,54 +1,34 @@
 #!/Users/dthybert/bin//nextflow
 
-params.ortho = "$projectDir/data/orthologues.txt"
-params.batch_size = 10
-params.nuc = "$projectDir/data/nuc/"
-params.pep = "$projectDir/data/pep/"
-params.out = "$projectDir/out/"
-params.prank_command = "$projectDir/ext/prank-msa/prank"
+//params.ortho = "$projectDir/data/orthologues.txt"
+//params.batch_size = 10
+//params.nuc = "$projectDir/data/nuc/"
+//params.pep = "$projectDir/data/pep/"
+//params.out = "$projectDir/out/"
+//params.prank_command = "$projectDir/ext/prank-msa/prank"
 //params.mafft_comand = "$projectDir/ext/bin/mafft"
-params.mafft_comand = "/usr/local/bin/mafft"
-params.guidance_command = "perl $projectDir/ext/guidance.v2.02/www/Guidance/guidance.pl"
+//params.mafft_comand = "/usr/local/bin/mafft"
+//params.guidance_command = "perl $projectDir/ext/guidance.v2.02/www/Guidance/guidance.pl"
 //params.zorro_command = "$projectDir/ext/zorro-master/bin/zorro"
 //params.fasttree_command = "$projectDir/ext/zorro-master/bin/FastTree" 
-params.zorro_command = "$projectDir/ext/bin/zorro"
-params.fasttree_command = "$projectDir/ext/bin/FastTree" 
-params.zorro_thr = "5"
-params.guidance_thr = "0.0"
+//params.zorro_command = "$projectDir/ext/bin/zorro"
+//params.fasttree_command = "$projectDir/ext/bin/FastTree" 
+//params.zorro_thr = "5"
+//params.guidance_thr = "0.0"
 //params.guidance_thr = "0.8"
-params.neighbor = 0
-params.pal2nal = "$projectDir/ext/bin/pal2nal.pl"
-params.codeml_command = "$projectDir/ext/bin/codeml"
-params.raxml_command = "$projectDir/ext/bin/raxml-ng"
-params.fgrd_species = "$projectDir/data/foreground.txt"
-params.ancestral = "False"
-params.filter = "guid"
-params.possel_method = "ABSREL" // ABSREL | PAML_BRST
-if (params.possel_method == "PAML_BRST" )
-{params.tag_fgrd = "#1"}
-else
-{params.tag_fgrd = "{fgrd}"}
+//params.neighbor = 0
+//params.pal2nal = "$projectDir/ext/bin/pal2nal.pl"
+//params.codeml_command = "$projectDir/ext/bin/codeml"
+//params.raxml_command = "$projectDir/ext/bin/raxml-ng"
+//params.fgrd_species = "$projectDir/data/foreground.txt"
+//params.ancestral = "False"
+//params.filter = "guid"
+//params.possel_method = "ABSREL" // ABSREL | PAML_BRST
 
 
 
-log.info"""\
 
-    ==================================================================
-    |                                                                |
-    |    *****      *****      ******    ******   ******   *         |
-    |    *    *   *       *   *         *         *        *         |
-    |    *    *  *         *  *         *         *        *         |
-    |    *****   *         *   ******    ******   ******   *         |
-    |    *       *         *         *         *  *        *         |
-    |    *        *       *          *         *  *        *         |
-    |    *          *****      ******    ******   ******   ******    |
-    |                                                                |
-    |                                                                |
-    |             A POSitive SELection analysis pipeline             |
-    |                                                                |
-    ==================================================================
-                   
-"""
+
 /*
     Parameters: 
     ortho: $params.ortho
@@ -408,7 +388,8 @@ process CreateCTLFile_null{
         val params_ctl
     
     output:
-        path "*.${type_ctl}.ctl", emit: ctl_files
+        //path "*.${type_ctl}.ctl", emit: ctl_files
+        path "*.null.ctl", emit: ctl_files
     
     script:
     """
@@ -588,6 +569,29 @@ with codeml
 nextflow.enable.dsl=2
 
 workflow{
+    log.info"""\
+
+    ==================================================================
+    |                                                                |
+    |    *****      *****      ******    ******   ******   *         |
+    |    *    *   *       *   *         *         *        *         |
+    |    *    *  *         *  *         *         *        *         |
+    |    *****   *         *   ******    ******   ******   *         |
+    |    *       *         *         *         *  *        *         |
+    |    *        *       *          *         *  *        *         |
+    |    *          *****      ******    ******   ******   ******    |
+    |                                                                |
+    |                                                                |
+    |             A POSitive SELection analysis pipeline             |
+    |                                                                |
+    ==================================================================
+                   
+"""
+
+    if (params.possel_method == "PAML_BRST" )
+        {params.tag_fgrd = "#1"}
+    else
+        {params.tag_fgrd = "{fgrd}"}
 
     ortho_batch = Batch_orthogroup(params.ortho, params.batch_size)
     ortho_dir = FormatFasta(ortho_batch.flatten(), params.nuc, params.pep)

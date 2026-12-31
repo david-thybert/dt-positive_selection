@@ -1,0 +1,6 @@
+ext/
+.nextflow.log*
+work/
+.nextflow
+out/
+
